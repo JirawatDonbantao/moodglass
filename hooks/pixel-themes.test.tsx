@@ -8,9 +8,9 @@ import { THEMES } from './themes'
 type Engine = Parameters<TestBody>[0]
 type On = Parameters<TestBody>[1]
 
-/** Runs /mood as the person would type it. The kit fills in where the run came from. */
+/** Runs /pixel as the person would type it. The kit fills in where the run came from. */
 function mood($: Engine, args: string) {
-  return $.command.run({ command: 'mood', args } as never)
+  return $.command.run({ command: 'pixel', args } as never)
 }
 
 /** What a window that draws themes answers. */
@@ -50,13 +50,13 @@ function recorder(on: On) {
   return { sets, clears: () => clears }
 }
 
-// The picker pane, as `/mood` opens it.
+// The picker pane, as `/pixel` opens it.
 const PANE = {
-  plugin: 'moodglass',
+  plugin: 'pixel-themes',
   component: 'Pane',
-  requestId: 'moodglass',
+  requestId: 'pixel-themes',
   props: {
-    title: 'Moodglass for Claude',
+    title: 'Pixel Themes',
     isFocused: true,
     bodyColumns: 80,
     placement: 'dock',
@@ -69,7 +69,7 @@ const sceneOf = (look: ThemeSetArgs | undefined) => (look?.backdrop as { scene?:
 
 /** The SVG the backdrop hook draws for a scene name. */
 async function sourceOf($: Engine, scene: string): Promise<string> {
-  const ui = await $.ui.mount({ plugin: 'moodglass', surface: 'desktop', component: 'Backdrop', props: { scene, plugin: 'moodglass', glass: false } })
+  const ui = await $.ui.mount({ plugin: 'pixel-themes', surface: 'desktop', component: 'Backdrop', props: { scene, plugin: 'pixel-themes', glass: false } })
   const svg = await ui.find({ type: 'Svg' })
   await ui.unmount()
 
@@ -118,7 +118,7 @@ test('with no theme on, the Festivals section opens first, its cards carrying th
   await ui.unmount()
 })
 
-test('/mood <name> puts the whole look on, with its own weather', async ($, on) => {
+test('/pixel <name> puts the whole look on, with its own weather', async ($, on) => {
   const { sets } = recorder(on)
   const answer = await mood($, 'kyoto-rain-alley')
 
@@ -149,7 +149,7 @@ test('motion off holds the scene still, and the choice is kept', async ($, on) =
   expect(sceneOf(sets.at(-1))).toBe('clear-summer-sky--o-sunbeams--still')
 })
 
-test('/mood off clears the look', async ($, on) => {
+test('/pixel off clears the look', async ($, on) => {
   const { clears } = recorder(on)
   await mood($, 'aurora-snow-valley')
   await mood($, 'off')
@@ -215,7 +215,7 @@ test('the backdrop draws every scene on the desktop, with every overlay', async 
   }
 })
 
-test('/mood alone opens the picker pane', async ($, on) => {
+test('/pixel alone opens the picker pane', async ($, on) => {
   recorder(on)
   const opened: string[] = []
   on('ui.open', (_, e) => {
@@ -225,11 +225,11 @@ test('/mood alone opens the picker pane', async ($, on) => {
   })
   const answer = await mood($, '')
 
-  expect(opened).toEqual(['moodglass'])
+  expect(opened).toEqual(['pixel-themes'])
   expect(JSON.stringify(answer)).toContain('opened in the side panel')
 })
 
-test('where no pane can be placed, /mood lists the themes instead', async ($, on) => {
+test('where no pane can be placed, /pixel lists the themes instead', async ($, on) => {
   recorder(on)
   on('ui.open', () => ({ value: { isPlaced: false } }) as never)
   const answer = await mood($, '')
@@ -370,7 +370,7 @@ test('a scene name the mod did not give is left to the engine', async ($, on) =>
     return <Text>engine</Text>
   })
   for (const scene of ['kyoto-rain-alley--sideways', 'kyoto-rain-alley--o-hail', 'kyoto-rain-alley--d90', 'kyoto-rain-alley--a-illustration', 'kyoto-rain-alley--a-oil', 'tornado-alley']) {
-    const ui = await $.ui.mount({ plugin: 'moodglass', surface: 'desktop', component: 'Backdrop', props: { scene, plugin: 'moodglass', glass: false } })
+    const ui = await $.ui.mount({ plugin: 'pixel-themes', surface: 'desktop', component: 'Backdrop', props: { scene, plugin: 'pixel-themes', glass: false } })
     expect(await ui.find({ type: 'Svg' })).toBeUndefined()
     await ui.unmount()
   }
@@ -433,13 +433,13 @@ test('a theme kept by v0.4 is led to its new counterpart, and the old look setti
   expect(store.get('blur')).toBe('off')
 })
 
-test('/mood blur sets how much the glass blurs', async ($, on) => {
+test('/pixel blur sets how much the glass blurs', async ($, on) => {
   const { sets } = recorder(on)
   await mood($, 'clear-summer-sky')
   const answer = await mood($, 'blur off')
   expect((sets.at(-1)?.backdrop as { glass?: { blur?: number } }).glass?.blur).toBe(0)
   expect(JSON.stringify(answer)).toContain('sharp')
-  expect(JSON.stringify(await mood($, 'blur sideways'))).toContain('Use /mood blur')
+  expect(JSON.stringify(await mood($, 'blur sideways'))).toContain('Use /pixel blur')
 })
 
 test('blur auto is low over a moving scene and medium over a still one, and a chosen blur stands', async ($, on) => {
@@ -476,7 +476,7 @@ test('every theme comes in Pixel and Painted, and the festivals in Illustration 
   }
 })
 
-test('/mood style repaints the scene, falls back to the nearest style a theme has, and is kept', async ($, on) => {
+test('/pixel style repaints the scene, falls back to the nearest style a theme has, and is kept', async ($, on) => {
   const { sets } = recorder(on)
   await mood($, 'emerald-sunbeam-woods')
   await mood($, 'style painted')
@@ -499,7 +499,7 @@ test('/mood style repaints the scene, falls back to the nearest style a theme ha
   expect(JSON.stringify(await mood($, 'style illustration'))).toContain('no illustration version')
   await mood($, 'style auto')
   expect(sceneOf(sets.at(-1))).toBe('kyoto-rain-alley--o-rain--d10')
-  expect(JSON.stringify(await mood($, 'style oil'))).toContain('Use /mood style')
+  expect(JSON.stringify(await mood($, 'style oil'))).toContain('Use /pixel style')
 })
 
 test('the chosen style comes back in a new session', async ($, on) => {
@@ -542,20 +542,20 @@ test('one click opens and closes the pane from the right-click row', async ($, o
   let up = false
   // The kit seats no panes: these stand for the app opening, closing and listing them.
   on('ui.open', (_, e) => {
-    if (e.id === 'moodglass') up = true
+    if (e.id === 'pixel-themes') up = true
 
     return { value: { isPlaced: true } } as never
   })
   on('ui.close', (_, e) => {
-    if (e.id === 'moodglass') up = false
+    if (e.id === 'pixel-themes') up = false
 
     return { value: undefined } as never
   })
   const isUp = async () => up
-  const menu = await $.ui.mount({ plugin: 'moodglass', surface: 'desktop', component: 'ContextMenu', props: {} })
-  await menu.press({ key: 'moodglass-toggle' })
+  const menu = await $.ui.mount({ plugin: 'pixel-themes', surface: 'desktop', component: 'ContextMenu', props: {} })
+  await menu.press({ key: 'pixel-themes-toggle' })
   expect(await isUp()).toBe(true)
-  await menu.press({ key: 'moodglass-toggle' })
+  await menu.press({ key: 'pixel-themes-toggle' })
   expect(await isUp()).toBe(false)
   await menu.unmount()
 })

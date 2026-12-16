@@ -69,8 +69,8 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moodglass for Claude: pixel-art worlds, seasons and festivals</title>
-<meta name="claude:search" content="A gallery of twenty pixel-art themes for the Claude desktop Code tab: Japan, China, snow, ocean, mountains, forest and the four seasons. Pick a scene to see it animated under a mock of the Code tab, with weather overlays (snow, rain, sakura, autumn leaves, fireflies, sunbeams), dim, glass, card opacity and backdrop-only settings, and copy its /mood command.">
+<title>Pixel Themes: pixel-art worlds, seasons and festivals</title>
+<meta name="claude:search" content="A gallery of twenty pixel-art themes for the Claude desktop Code tab: Japan, China, snow, ocean, mountains, forest and the four seasons. Pick a scene to see it animated under a mock of the Code tab, with weather overlays (snow, rain, sakura, autumn leaves, fireflies, sunbeams), dim, glass, card opacity and backdrop-only settings, and copy its /pixel command.">
 <style>
 :root { color-scheme: dark; --ui: #1b1c20; --ui2: #24262b; --line: #34363d; --ink: #eceef2; --ink2: #a9adb7; --hot: #e0905a; --side: 320px; }
 * { box-sizing: border-box; }
@@ -214,7 +214,7 @@ main { position: relative; overflow: hidden; height: 100vh; }
     <div class="seg" id="tabs" role="tablist"></div>
   </div>
   <div class="scroll" id="body"></div>
-  <div class="brand">Moodglass for Claude · preview of the /mood panel</div>
+  <div class="brand">Pixel Themes · preview of the /pixel panel</div>
 </aside>
 <main>
   <div class="stage"><div id="world"></div><div id="veil"></div><div id="weather"></div></div>
@@ -241,7 +241,7 @@ main { position: relative; overflow: hidden; height: 100vh; }
         <div class="tool"><b>Edit</b> hooks/pixel/overlays.ts · +3 −2</div>
         <div class="msg user">Looks calm. Ship it to the preview.</div>
       </div>
-      <div class="prompt"><span>Reply to Claude…</span><kbd>/mood</kbd></div>
+      <div class="prompt"><span>Reply to Claude…</span><kbd>/pixel</kbd></div>
     </div>
   </div>
   <div class="note" id="note"></div>
@@ -417,7 +417,7 @@ function drawStage() {
   const dim = S.dim === 'auto' ? t.dim : S.dim;
   $('veil').style.background = t.mode === 'dark' ? '#000' : t.tokens.bg;
   $('veil').style.opacity = dim / 100;
-  $('cmd').textContent = '/mood ' + t.id;
+  $('cmd').textContent = '/pixel ' + t.id;
   $('note').textContent = t.blurb;
 }
 

@@ -1,4 +1,4 @@
-# Moodglass for Claude
+# Pixel Themes for Claude Code Desktop
 
 ![Christmas Hearth Eve](assets/wallpapers/christmas-hearth-eve.png)
 
@@ -7,7 +7,7 @@ sakura shrine at dusk to an aurora over a frozen lake. Each theme changes the ap
 puts an animated pixel scene behind the chat, with weather on top: snow, rain, sakura, autumn leaves, fireflies or
 sunbeams. Every theme comes in two styles you can switch between at any time: **Pixel**, and **Painted**, the
 same scene repainted with soft brush edges (the two festival themes also keep their smooth **Illustration**).
-Type `/mood` and a picker pane opens beside the chat.
+Type `/pixel` and a picker pane opens beside the chat.
 
 Built only on the official mods API (`$.theme.set`). It patches no app files, injects no extension and sets no
 environment variables, so it works on the signed macOS and Windows builds and is not undone by app updates.
@@ -17,7 +17,7 @@ environment variables, so it works on the signed macOS and Windows builds and is
 - 22 themes in six groups (Festivals, Snow, Japan, China, Nature, Seasons), each with its own colors, message
   cards, scene, weather and (most of them) a quiet ambience.
 - Three ways to draw a scene: Pixel, Painted, and Illustration for the festivals.
-- A picker pane beside the chat, opened with `/mood` or with **Moodglass** in the right-click menu of any message.
+- A picker pane beside the chat, opened with `/pixel` or with **Pixel Themes** in the right-click menu of any message.
 - Reads nothing of yours and goes nowhere on the network (see Privacy).
 
 ![Every scene, in Pixel style](docs/images/gallery.png)
@@ -29,25 +29,25 @@ You need the Claude desktop app with Claude Code 2.1.324 or later, and mods turn
 In a terminal:
 
 ```
-claude plugin marketplace add JirawatDonbantao/moodglass
-claude plugin install moodglass@moodglass
+claude plugin marketplace add JirawatDonbantao/pixel-themes
+claude plugin install pixel-themes@pixel-themes
 ```
 
-Restart the app, open the Code tab and type `/mood`. A new session shows its theme once you send the first message.
+Restart the app, open the Code tab and type `/pixel`. A new session shows its theme once you send the first message.
 
 To update later:
 
 ```
-claude plugin marketplace update moodglass
-claude plugin update moodglass@moodglass
+claude plugin marketplace update pixel-themes
+claude plugin update pixel-themes@pixel-themes
 ```
 
-then restart the app. To remove it: `claude plugin uninstall moodglass@moodglass`, and the app goes back to its own
+then restart the app. To remove it: `claude plugin uninstall pixel-themes@pixel-themes`, and the app goes back to its own
 look.
 
 ## The themes
 
-| Group | Theme (`/mood <slug>`) | Window | Weather by default |
+| Group | Theme (`/pixel <slug>`) | Window | Weather by default |
 |---|---|---|---|
 | Festivals · Dec 25 | `christmas-hearth-eve`: a garlanded porch on Christmas Eve, a lit tree and gifts, a snowy village below (Pixel, Painted or Illustration) | dark | snow |
 | Festivals · Winter Event | `snowy-lantern-pavilion`: red lanterns under a pavilion's eaves, a stone bridge over a frozen pond (Pixel, Painted or Illustration) | dark | snow |
@@ -83,7 +83,7 @@ Each theme sets:
 
 ## The picker
 
-`/mood` opens the pane in the side panel on the right (if you do not see it, open the side panel). **Moodglass** in the
+`/pixel` opens the pane in the side panel on the right (if you do not see it, open the side panel). **Pixel Themes** in the
 right-click menu of any message opens or closes it too. It takes the colors of the theme on, and stays short in a narrow sidebar (260–340px):
 
 - **Header** (always on top): a small swatch of the theme on, its name, day or night, then two icon buttons,
@@ -108,18 +108,18 @@ In a terminal or an editor, which draw no pictures, the same controls come as pl
 
 | Command | What it does |
 |---|---|
-| `/mood` | Opens the picker (or lists the themes where no pane can open) |
-| `/mood list` | Lists the themes and the settings |
-| `/mood <name>` | Puts a theme on (the slug or the title, any case) |
-| `/mood next` / `previous` / `random` | Walks the list, or picks another at random |
-| `/mood weather auto\|off\|snow\|rain\|sakura\|leaves\|fireflies\|sunbeams` | The weather over the scene |
-| `/mood dim auto\|0\|20\|40\|60\|80` | Dims the scene |
-| `/mood cards 40\|60\|80\|100` | How solid the message cards are |
-| `/mood chrome app\|backdrop` | Whole app, or the scene alone |
-| `/mood blur auto\|off\|low\|medium\|high` | How much the scene blurs behind the chat (auto: low while the scene moves, medium when still) |
-| `/mood style auto\|pixel\|painted\|illustration` | How the scenes are drawn (auto: each theme its own) |
-| `/mood motion on\|off`, `speed calm\|normal\|lively`, `glass clear\|soft\|frosted` | Motion, and the glass tint |
-| `/mood off` | Back to the app's own look |
+| `/pixel` | Opens the picker (or lists the themes where no pane can open) |
+| `/pixel list` | Lists the themes and the settings |
+| `/pixel <name>` | Puts a theme on (the slug or the title, any case) |
+| `/pixel next` / `previous` / `random` | Walks the list, or picks another at random |
+| `/pixel weather auto\|off\|snow\|rain\|sakura\|leaves\|fireflies\|sunbeams` | The weather over the scene |
+| `/pixel dim auto\|0\|20\|40\|60\|80` | Dims the scene |
+| `/pixel cards 40\|60\|80\|100` | How solid the message cards are |
+| `/pixel chrome app\|backdrop` | Whole app, or the scene alone |
+| `/pixel blur auto\|off\|low\|medium\|high` | How much the scene blurs behind the chat (auto: low while the scene moves, medium when still) |
+| `/pixel style auto\|pixel\|painted\|illustration` | How the scenes are drawn (auto: each theme its own) |
+| `/pixel motion on\|off`, `speed calm\|normal\|lively`, `glass clear\|soft\|frosted` | Motion, and the glass tint |
+| `/pixel off` | Back to the app's own look |
 
 The choices are kept, and put back on at the start of each new session. A theme chosen in v0.4 is led to the new
 theme nearest in mood (Snowfall Night becomes Snowfall Timber Cabin, and so on).
@@ -134,7 +134,7 @@ Adding another festival (New Year, Lunar New Year, Songkran, Halloween) is descr
 
 ## Good to know
 
-- **Per session**: the app holds a theme per session. Moodglass puts yours back on at the start of each session, and
+- **Per session**: the app holds a theme per session. Pixel Themes puts yours back on at the start of each session, and
   a new session shows it once you send the first message.
 - **Desktop Code tab first**: the scenes, glass and pane are for the desktop app's Code tab. In a terminal or an
   editor you get the colors and a plain list of the controls, with no pictures.
@@ -160,7 +160,7 @@ Adding another festival (New Year, Lunar New Year, Songkran, Halloween) is descr
 
 ## Privacy
 
-Moodglass hooks only the session's start (to put your theme back on), its own `/mood` command, the drawing of its
+Pixel Themes hooks only the session's start (to put your theme back on), its own `/pixel` command, the drawing of its
 own pane, backdrop and right-click row, and the closing of its own pane. It reads no
 prompt, no reply and no file, makes no network request, and stores ten small values on your machine: the theme's
 slug and nine settings.
@@ -177,7 +177,7 @@ No dependencies. Node 22.18 or later runs the scripts as they are. To run a loca
 
 ```
 claude plugin marketplace add <path-to-this-folder>
-claude plugin install moodglass@moodglass
+claude plugin install pixel-themes@pixel-themes
 ```
 
 After changing the code, update it as under Install and restart the app (or run `/reload-plugins`).

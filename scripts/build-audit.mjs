@@ -12,7 +12,7 @@ const only = process.argv[2]?.startsWith('--') ? undefined : process.argv[2]
 const img = svg => `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`
 const cells = THEMES.filter(t => !only || only.split(',').includes(t.id)).map(t => `<figure><div class="f">${img(sceneSource({ theme: t, overlay: 'off', motion: process.argv.includes('--moving'), speed: 'normal', dim: 0 }))}
 <div class="z side"></div><div class="z col"></div><div class="z foot"></div></div><figcaption>${t.id}</figcaption></figure>`).join('')
-const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Moodglass audit</title><style>
+const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Pixel Themes audit</title><style>
 body{margin:0;background:#0d0f13;color:#ccc;font:13px system-ui}main{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
 figure{margin:0}.f{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:6px}.f img{position:absolute;inset:0;width:100%;height:100%}
 .z{position:absolute;border:1.5px dashed rgba(255,255,255,.55)}.side{left:0;top:0;bottom:0;width:15%}.col{left:24%;right:12%;top:8%;bottom:16%}

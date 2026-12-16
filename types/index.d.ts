@@ -1,4 +1,4 @@
-// Moodglass's state contract: the values its picker pane draws from.
+// Pixel Themes' state contract: the values its picker pane draws from.
 
 /** How fast a scene moves. */
 export type MoodSpeed = 'calm' | 'normal' | 'lively'
@@ -63,10 +63,10 @@ export type MoodFilter = {
 
 declare module 'claude-code' {
   interface PluginState {
-    moodglass: {
+    'pixel-themes': {
       settings: Shaped<MoodSettings>
       filter: Shaped<MoodFilter>
-      /** Whether the pane is open, for the mark beside the message box. */
+      /** Whether the pane is open, for the right-click row. */
       pane: boolean
     }
   }

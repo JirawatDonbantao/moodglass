@@ -1,9 +1,9 @@
 {
-  "name": "moodglass",
-  "version": "0.9.3",
+  "name": "pixel-themes",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
-  "description": "Moodglass theme mod for the Claude desktop Code tab. No dependencies: the scripts run on Node 22.18+ alone.",
+  "description": "Pixel Themes for Claude Code Desktop, a theme mod for the Claude desktop Code tab. No dependencies: the scripts run on Node 22.18+ alone.",
   "scripts": {
     "validate": "node --import ./scripts/ts-resolve.mjs scripts/validate-themes.mjs",
     "preview": "node --import ./scripts/ts-resolve.mjs scripts/build-preview.mjs",

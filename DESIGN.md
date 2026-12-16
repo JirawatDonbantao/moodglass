@@ -1,4 +1,4 @@
-# Moodglass for Claude design guide
+# Pixel Themes design guide
 
 How the scenes and colors are designed, and why. Written 2026-12-16 after studying wallpaper and theme design. Every
 scene follows it; `npm run validate` checks the parts a script can check, and `preview/audit.html` (built by
@@ -27,7 +27,7 @@ what matters is:
 | Photographic | real photo | Not allowed (no `<image>`), and busy |
 | Bokeh / abstract light | blurred discs of light | Good as one layer (used in Rain on the Window) |
 
-Moodglass uses **one style for all ten**: layered landscapes with soft light. One style makes the set look like a
+Pixel Themes uses **one style for all ten**: layered landscapes with soft light. One style makes the set look like a
 family, the way a good icon set does.
 
 ## 3. Composition: where the app sits

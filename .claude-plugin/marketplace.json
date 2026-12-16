@@ -1,17 +1,17 @@
 {
-  "name": "moodglass",
+  "name": "pixel-themes",
   "owner": {
     "name": "Jirawat"
   },
   "metadata": {
-    "description": "Moodglass for Claude: theme mods for the Claude desktop Code tab."
+    "description": "Pixel Themes for Claude Code Desktop: theme mods for the Claude desktop Code tab."
   },
   "plugins": [
     {
-      "name": "moodglass",
+      "name": "pixel-themes",
       "source": "./",
-      "description": "Twenty-two themes, each in Pixel or Painted style, plus Christmas and a winter lantern festival as illustrations, for the Claude desktop Code tab: Japan, China, snow, ocean, mountains, forest and the four seasons, with weather overlays. Switch with /mood.",
-      "version": "0.9.3",
+      "description": "Twenty-two themes, each in Pixel or Painted style, plus Christmas and a winter lantern festival as illustrations, for the Claude desktop Code tab: Japan, China, snow, ocean, mountains, forest and the four seasons, with weather overlays. Switch with /pixel.",
+      "version": "0.10.0",
       "category": "themes"
     }
   ]

@@ -1,7 +1,7 @@
 {
-  "name": "moodglass",
-  "version": "0.9.3",
-  "description": "Moodglass for Claude: twenty-two themes for the Claude desktop Code tab, each in Pixel or Painted style (the two festivals also as illustrations) (Japan, China, snow, ocean, mountains, forest and the four seasons), each with its own colors, message cards and an animated pixel scene. Pick one in a gallery pane with /mood: search, filter by region, time and season, and switch the style, and set the weather (snow, rain, sakura, autumn leaves, fireflies, sunbeams), dim, glass, card opacity and motion.",
+  "name": "pixel-themes",
+  "version": "0.10.0",
+  "description": "Pixel Themes for Claude Code Desktop: twenty-two themes for the Claude desktop Code tab, each in Pixel or Painted style (the two festivals also as illustrations) (Japan, China, snow, ocean, mountains, forest and the four seasons), each with its own colors, message cards and an animated pixel scene. Pick one in a gallery pane with /pixel: search, filter by region, time and season, and switch the style, and set the weather (snow, rain, sakura, autumn leaves, fireflies, sunbeams), dim, glass, card opacity and motion.",
   "author": {
     "name": "Jirawat"
   },
@@ -14,6 +14,6 @@
     "weather"
   ],
   "types": "./types/index.d.ts",
-  "repository": "https://github.com/JirawatDonbantao/moodglass",
-  "homepage": "https://github.com/JirawatDonbantao/moodglass"
+  "repository": "https://github.com/JirawatDonbantao/pixel-themes",
+  "homepage": "https://github.com/JirawatDonbantao/pixel-themes"
 }

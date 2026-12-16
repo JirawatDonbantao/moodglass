@@ -10,18 +10,18 @@ import { OVERLAY_TITLES } from './pixel/overlays'
 import { THEMES, themeOf } from './themes'
 import type { Theme } from './themes'
 
-// Moodglass: twenty pixel-art themes and the Festivals illustrations for the Claude desktop Code tab. `/mood` opens a picker pane: search, tabs and
+// Pixel Themes: twenty pixel-art themes and the Festivals illustrations for the Claude desktop Code tab. `/pixel` opens a picker pane: search, tabs and
 // filters, a gallery of the scenes, and settings for the weather, motion, glass, dim, cards and how much of the app
-// the theme colors. `/mood <name>` and the other words work too. The choice is kept across sessions in the mod's
+// the theme colors. `/pixel <name>` and the other words work too. The choice is kept across sessions in the mod's
 // own store and put on again at each session's start.
 //
 // Privacy: the mod hooks the session's start, its own command, and the drawing of its own pane and backdrop. It
 // reads no prompt, no reply, no file, and sends nothing anywhere. It stores ten small values: the theme's slug and
 // the nine settings.
 
-const PLUGIN = 'moodglass'
-const COMMAND = 'mood'
-const PANE = 'moodglass'
+const PLUGIN = 'pixel-themes'
+const COMMAND = 'pixel'
+const PANE = 'pixel-themes'
 const KEYS = ['theme', 'overlay', 'motion', 'speed', 'glass', 'blur', 'dim', 'card', 'chrome', 'style'] as const
 // Kept by v0.4 and read no more (the style is kept as `style` now): deleted when the choices are next kept.
 const OLD_KEYS = ['art'] as const
@@ -49,9 +49,9 @@ const HOTKEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
 const DEFAULT_FILTER: MoodFilter = { section: 'themes', time: 'all', season: 'all', query: '', drawer: false, open: 'auto', panel: 'appearance' }
 
 // What the pane draws from. Mirrors the store, so a change redraws the pane at once.
-const settingsAtom = atom({ plugin: 'moodglass', key: 'settings' } as const, DEFAULT_SETTINGS, { shape: 'settings-6' })
-const filterAtom = atom({ plugin: 'moodglass', key: 'filter' } as const, DEFAULT_FILTER, { shape: 'filter-5' })
-const paneAtom = atom({ plugin: 'moodglass', key: 'pane' } as const, false)
+const settingsAtom = atom({ plugin: 'pixel-themes', key: 'settings' } as const, DEFAULT_SETTINGS, { shape: 'settings-6' })
+const filterAtom = atom({ plugin: 'pixel-themes', key: 'filter' } as const, DEFAULT_FILTER, { shape: 'filter-5' })
+const paneAtom = atom({ plugin: 'pixel-themes', key: 'pane' } as const, false)
 
 const among = <T,>(list: readonly T[]) => (v: unknown): v is T => list.includes(v as T)
 const isOverlay = among(OVERLAY_CHOICES)
@@ -126,7 +126,7 @@ async function apply($: EngineInterface, theme: Theme, s: MoodSettings): Promise
 async function openPane($: EngineInterface): Promise<boolean> {
   const s = await storedSettings($)
   await update($, settingsAtom, () => s)
-  const opened = await $.ui.open({ id: PANE, title: 'Moodglass for Claude', focus: true, closeOnEscape: true })
+  const opened = await $.ui.open({ id: PANE, title: 'Pixel Themes', focus: true, closeOnEscape: true })
   await update($, paneAtom, () => opened.isPlaced)
 
   return opened.isPlaced
@@ -206,11 +206,11 @@ function listText(s: MoodSettings): string {
   const rows = THEMES.map(t => `${t.id === s.theme ? '▸' : ' '} ${t.id.padEnd(26)} ${t.title} · ${t.group} · ${t.timeOfDay}`)
 
   return [
-    'Moodglass for Claude: twenty-two themes, each in Pixel and Painted (the festivals also as Illustration)',
+    'Pixel Themes: twenty-two themes, each in Pixel and Painted (the festivals also as Illustration)',
     ...rows,
     '',
     settingsLine(s),
-    'Use /mood to open the picker, or /mood <name>, random, next, off,',
+    'Use /pixel to open the picker, or /pixel <name>, random, next, off,',
     'weather auto|off|snow|rain|sakura|leaves|fireflies|sunbeams, motion on|off, speed calm|normal|lively,',
     'glass clear|soft|frosted, blur auto|off|low|medium|high, dim auto|0|20|40|60|80, cards auto|40|60|80|100, chrome app|backdrop,',
     'style auto|pixel|painted|illustration.',
@@ -224,10 +224,10 @@ export const register: Register = on => {
     try {
       await $.command.register({
         name: COMMAND,
-        description: 'Open the Moodglass for Claude picker, or name a theme: "kyoto-rain-alley", "random", "next", "off"…',
+        description: 'Open the Pixel Themes picker, or name a theme: "kyoto-rain-alley", "random", "next", "off"…',
       })
     } catch (error) {
-      $.ui.log(`moodglass: /${COMMAND} is not available (${String(error)})`)
+      $.ui.log(`pixel-themes: /${COMMAND} is not available (${String(error)})`)
     }
 
     // Put the chosen theme back on. A fault here must never cost the person their session.
@@ -238,13 +238,13 @@ export const register: Register = on => {
 
       if (theme !== undefined) await apply($, theme, s)
     } catch (error) {
-      $.ui.log(`moodglass: could not put the theme on (${String(error)})`)
+      $.ui.log(`pixel-themes: could not put the theme on (${String(error)})`)
     }
 
     return next(e)
   })
 
-  on('command.run', { command: 'mood' }, async ($, e) => {
+  on('command.run', { command: 'pixel' }, async ($, e) => {
     const words = e.args.trim().toLowerCase().split(/\s+/).filter(w => w !== '')
     const [first, second] = words
     const s = await storedSettings($)
@@ -252,7 +252,7 @@ export const register: Register = on => {
     if (first === undefined) {
       const isPlaced = await openPane($)
 
-      return { text: isPlaced ? 'Moodglass for Claude opened in the side panel on the right. If you do not see it, open the side panel.' : listText(s) }
+      return { text: isPlaced ? 'Pixel Themes opened in the side panel on the right. If you do not see it, open the side panel.' : listText(s) }
     }
 
     if (HELP_WORDS.includes(first)) return { text: listText(s) }
@@ -260,19 +260,19 @@ export const register: Register = on => {
     if (first === 'off') {
       await change($, {}, true)
 
-      return { text: 'Moodglass for Claude is off. The app is back to its own look.' }
+      return { text: 'Pixel Themes is off. The app is back to its own look.' }
     }
 
     if (first === 'weather' || first === 'overlay') {
       const o = second === 'leaves' || second === 'autumn' ? 'leaves' : second
-      if (!isOverlay(o)) return { text: `Weather is ${s.overlay}. Use /mood weather ${OVERLAY_CHOICES.join('|')}.` }
+      if (!isOverlay(o)) return { text: `Weather is ${s.overlay}. Use /pixel weather ${OVERLAY_CHOICES.join('|')}.` }
       const done = await change($, { overlay: o })
 
       return { text: `Weather ${o === 'auto' ? 'auto (each theme its own)' : o}.${done.note}` }
     }
 
     if (first === 'blur') {
-      if (!isBlur(second)) return { text: `Blur is ${s.blur}. Use /mood blur auto, off, low, medium or high.` }
+      if (!isBlur(second)) return { text: `Blur is ${s.blur}. Use /pixel blur auto, off, low, medium or high.` }
       const done = await change($, { blur: second })
 
       return { text: `Blur ${second}${second === 'off' ? ': the scene shows sharp behind the chat' : ''}.${done.note}` }
@@ -280,7 +280,7 @@ export const register: Register = on => {
 
     if (first === 'dim') {
       const d = dimFrom(second)
-      if (d === undefined) return { text: `Dim is ${s.dim}. Use /mood dim auto, 0, 20, 40, 60 or 80.` }
+      if (d === undefined) return { text: `Dim is ${s.dim}. Use /pixel dim auto, 0, 20, 40, 60 or 80.` }
       const done = await change($, { dim: d })
 
       return { text: `Dim ${d === 'auto' ? 'auto' : `${d}%`}.${done.note}` }
@@ -288,21 +288,21 @@ export const register: Register = on => {
 
     if (first === 'cards' || first === 'card') {
       const c = cardFrom(second)
-      if (c === undefined) return { text: `Cards are ${s.card === 'auto' ? 'auto' : `${s.card}%`}. Use /mood cards auto, 40, 60, 80 or 100.` }
+      if (c === undefined) return { text: `Cards are ${s.card === 'auto' ? 'auto' : `${s.card}%`}. Use /pixel cards auto, 40, 60, 80 or 100.` }
       const done = await change($, { card: c })
 
       return { text: `Cards ${c === 'auto' ? 'auto (each theme its own)' : `${c}%`}.${done.note}` }
     }
 
     if (first === 'chrome') {
-      if (!isChrome(second)) return { text: `Chrome is ${s.chrome}. Use /mood chrome app or /mood chrome backdrop.` }
+      if (!isChrome(second)) return { text: `Chrome is ${s.chrome}. Use /pixel chrome app or /pixel chrome backdrop.` }
       const done = await change($, { chrome: second })
 
       return { text: `${second === 'app' ? 'The theme colors the whole app.' : 'Only the scene, behind the app’s own colors.'}${done.note}` }
     }
 
     if (first === 'style' || first === 'art') {
-      if (!isArt(second)) return { text: `Style is ${s.art}. Use /mood style auto, pixel, painted or illustration.` }
+      if (!isArt(second)) return { text: `Style is ${s.art}. Use /pixel style auto, pixel, painted or illustration.` }
       const done = await change($, { art: second })
       const themeOn = s.theme !== undefined ? themeOf(s.theme) : undefined
       const shown = themeOn !== undefined ? artOf(themeOn, second) : undefined
@@ -313,7 +313,7 @@ export const register: Register = on => {
 
     if (first === 'motion') {
       if (second !== 'on' && second !== 'off') {
-        return { text: `Motion is ${s.motion ? 'on' : 'off'}. Use /mood motion on or /mood motion off.` }
+        return { text: `Motion is ${s.motion ? 'on' : 'off'}. Use /pixel motion on or /pixel motion off.` }
       }
       const done = await change($, { motion: second === 'on' })
 
@@ -321,14 +321,14 @@ export const register: Register = on => {
     }
 
     if (first === 'speed') {
-      if (!isSpeed(second)) return { text: `Speed is ${s.speed}. Use /mood speed calm, normal or lively.` }
+      if (!isSpeed(second)) return { text: `Speed is ${s.speed}. Use /pixel speed calm, normal or lively.` }
       const done = await change($, { speed: second, motion: true })
 
       return { text: `Speed ${second}.${done.note}` }
     }
 
     if (first === 'glass') {
-      if (!isGlass(second)) return { text: `Glass is ${s.glass}. Use /mood glass clear, soft or frosted.` }
+      if (!isGlass(second)) return { text: `Glass is ${s.glass}. Use /pixel glass clear, soft or frosted.` }
       const done = await change($, { glass: second })
 
       return { text: `Glass ${second}.${done.note}` }
@@ -347,7 +347,7 @@ export const register: Register = on => {
     const done = await change($, { theme: theme.id })
 
     return { text: `${theme.title} is on. ${theme.blurb}${done.note}` }
-  }).catch(() => ({ text: 'Moodglass for Claude could not do that just now. Try /mood list, or /mood off.' }))
+  }).catch(() => ({ text: 'Pixel Themes could not do that just now. Try /pixel list, or /pixel off.' }))
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const s = await read($, settingsAtom)
@@ -371,7 +371,7 @@ export const register: Register = on => {
     if (e.props.placement === 'widget') {
       return (
         <Box flexDirection="row" alignItems="center" gap="sm">
-          <Text weight="semibold">{current?.title ?? 'Moodglass'}</Text>
+          <Text weight="semibold">{current?.title ?? 'Pixel Themes'}</Text>
           <Button key="next" label="Next" onPress={() => change($, { theme: nextTheme(s.theme).id })} />
         </Box>
       )
@@ -687,8 +687,8 @@ export const register: Register = on => {
 
     return (
       <Box flexDirection="column">
-        <Button key="moodglass-toggle" onPress={() => togglePane($)}>
-          {isOpen ? 'Close Moodglass' : 'Moodglass'} <Text dimColor>{isOpen ? 'Hides the theme pane' : 'Themes, weather and style'}</Text>
+        <Button key="pixel-themes-toggle" onPress={() => togglePane($)}>
+          {isOpen ? 'Close Pixel Themes' : 'Pixel Themes'} <Text dimColor>{isOpen ? 'Hides the theme pane' : 'Themes, weather and style'}</Text>
         </Button>
       </Box>
     )

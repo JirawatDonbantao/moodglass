@@ -1,4 +1,4 @@
-// The pixel canvas every Moodglass scene is painted on: a 320 by 180 grid of logical pixels, each holding an ink.
+// The pixel canvas every Pixel Themes scene is painted on: a 320 by 180 grid of logical pixels, each holding an ink.
 // An ink is a solid color or a Bayer 4x4 dither of two colors at a level (4, 8 or 12 of 16), the classic way pixel
 // art blends a sky or a glow without new colors. The canvas is written out as SVG, since the app draws no pictures:
 // each ink becomes one path of rectangles (runs merged across rows), each dither one 4x4 pattern, all crisp-edged.

@@ -1,4 +1,4 @@
-// Audits every Moodglass theme against five gates, and exits 1 on any failure.
+// Audits every Pixel Themes theme against five gates, and exits 1 on any failure.
 // Run: node --import ./scripts/ts-resolve.mjs scripts/validate-themes.mjs   (or: npm run validate)
 //
 // 1. Schema and uniqueness   2. Color compliance (makeColors)   3. Contrast (WCAG: text 4.5:1, UI and code 3:1),
@@ -297,7 +297,7 @@ for (const t of THEMES) {
 }
 
 // ---------- report ----------
-console.log(`Moodglass: ${THEMES.length} themes checked\n`)
+console.log(`Pixel Themes: ${THEMES.length} themes checked\n`)
 for (const line of notes) console.log(`  · ${line}`)
 console.log('')
 if (errors.length) {

@@ -48,7 +48,7 @@ export type Tokens = {
 }
 
 export type Theme = {
-  /** The slug: what `/mood <slug>` takes. */
+  /** The slug: what `/pixel <slug>` takes. */
   id: string
   title: string
   /** One line: what the scene shows. Also the scene's alt text. */
