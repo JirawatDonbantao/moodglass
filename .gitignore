@@ -1,0 +1,8 @@
+node_modules/
+.claude-plugin/types/
+*.log
+# Built by the scripts (npm run preview and the other build-*.mjs): rebuild, do not commit.
+preview/
+# Working notes and source pictures that stay on this machine.
+PROJECT_STATE.md
+assets/festivals/

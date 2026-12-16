@@ -1,0 +1,14 @@
+{
+  "name": "moodglass",
+  "version": "0.9.3",
+  "private": true,
+  "type": "module",
+  "description": "Moodglass theme mod for the Claude desktop Code tab. No dependencies: the scripts run on Node 22.18+ alone.",
+  "scripts": {
+    "validate": "node --import ./scripts/ts-resolve.mjs scripts/validate-themes.mjs",
+    "preview": "node --import ./scripts/ts-resolve.mjs scripts/build-preview.mjs",
+    "wallpapers": "node --import ./scripts/ts-resolve.mjs scripts/generate-pixel-wallpapers.mjs",
+    "gallery": "node --import ./scripts/ts-resolve.mjs scripts/build-readme-gallery.mjs"
+  },
+  "license": "MIT"
+}
